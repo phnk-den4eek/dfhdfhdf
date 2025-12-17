@@ -1,0 +1,151 @@
+<!-- getting-started.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посібник: Швидкий старт — DocsSite</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="assets/main.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-icon">📚</div>
+    <div class="logo">Docs<span>Site</span></div>
+  </div>
+  <nav>
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i>
+      <span>Огляд</span>
+    </a>
+    <a class="nav-link active" href="getting-started.html">
+      <i class="fas fa-rocket"></i>
+      <span>Швидкий старт</span>
+    </a>
+    <a class="nav-link" href="api.html">
+      <i class="fas fa-code"></i>
+      <span>API</span>
+    </a>
+    <a class="nav-link" href="cookies-policy.html">
+      <i class="fas fa-shield"></i>
+      <span>Політика</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v2.0.1</p>
+  </div>
+</aside>
+
+<main>
+  <header class="page-header">
+    <h1>Посібник: Швидкий старт</h1>
+    <p class="subtitle">Почніть використовувати DocsSite за 4 простих кроки</p>
+  </header>
+
+  <div class="content-wrapper">
+    <section class="step-section">
+      <div class="step-number">1</div>
+      <h3>Встановлення та реєстрація</h3>
+      <p>Завантажте та встановіть DocsSite на ваш сервер або використовуйте хмарну версію:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>Terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-bash">npm install docssite
+docssite init --cloud</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">2</div>
+      <h3>Налаштування профілю</h3>
+      <p>Створіть акаунт та налаштуйте базові параметри вашого робочого простору:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const config = {
+  workspace: 'my-documentation',
+  owner: 'your-name',
+  theme: 'dark',
+  language: 'uk'
+}
+
+docssite.setup(config)</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">3</div>
+      <h3>Створення першого документа</h3>
+      <p>Створіть новий документ та почніть писати документацію:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const doc = docssite.createDocument({
+  title: 'Моя перша документація',
+  category: 'Основи',
+  description: 'Посібник по використанню системи',
+  tags: ['beginner', 'tutorial']
+})
+
+doc.content = '# Вітаємо в DocsSite!'
+doc.save()</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">4</div>
+      <h3>Публікація та спільний доступ</h3>
+      <p>Опублікуйте документацію та надайте доступ вашій команді:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">doc.publish({
+  visibility: 'public',
+  allowComments: true,
+  enableVersioning: true
+})
+
+doc.shareWith(['team@example.com'])
+console.log('Документ успішно опублікований!')</code></pre>
+      </div>
+    </section>
+
+    <section class="tips-section">
+      <h3>💡 Корисні поради для новачків</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>📚 Організація змісту</h4>
+          <p>Використовуйте розділи та підрозділи для логічної організації документації. Це полегшить навігацію користувачам</p>
+        </div>
+        <div class="tip-card">
+          <h4>🎨 Форматування тексту</h4>
+          <p>Застосовуйте заголовки, списки та код для видимості. Не забувайте про пробіли між блоками тексту</p>
+        </div>
+        <div class="tip-card">
+          <h4>🔍 SEO Оптимізація</h4>
+          <p>Додавайте правильні ключові слова та теги до документів. Це поліпшить їхню видимість у пошуку</p>
+        </div>
+        <div class="tip-card">
+          <h4>👥 Командна робота</h4>
+          <p>Запросіть колег до редагування. Використовуйте систему коментарів для обговорення змін</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

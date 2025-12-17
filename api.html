@@ -1,0 +1,324 @@
+<!-- api.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посібник: API Довідник — DocsSite</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="assets/main.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-icon">📚</div>
+    <div class="logo">Docs<span>Site</span></div>
+  </div>
+  <nav>
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i>
+      <span>Огляд</span>
+    </a>
+    <a class="nav-link" href="getting-started.html">
+      <i class="fas fa-rocket"></i>
+      <span>Швидкий старт</span>
+    </a>
+    <a class="nav-link active" href="api.html">
+      <i class="fas fa-code"></i>
+      <span>API</span>
+    </a>
+    <a class="nav-link" href="cookies-policy.html">
+      <i class="fas fa-shield"></i>
+      <span>Політика</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v2.0.1</p>
+  </div>
+</aside>
+
+<main>
+  <header class="page-header">
+    <h1>Посібник: API Довідник</h1>
+    <p class="subtitle">Повна документація всіх методів та параметрів DocsSite API</p>
+  </header>
+
+  <div class="content-wrapper">
+    <section class="api-section">
+      <h3>📦 docssite.init(config)</h3>
+      <p>Ініціалізує DocsSite з заданою конфігурацією</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Тип</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>apiKey</code></td>
+              <td>string</td>
+              <td>Ключ API для автентифікації</td>
+            </tr>
+            <tr>
+              <td><code>workspace</code></td>
+              <td>string</td>
+              <td>Назва робочого простору</td>
+            </tr>
+            <tr>
+              <td><code>baseUrl</code></td>
+              <td>string</td>
+              <td>URL сервера DocsSite</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">docssite.init({
+  apiKey: 'your-api-key-here',
+  workspace: 'my-docs',
+  baseUrl: 'https://api.docssite.com'
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>📝 docssite.createDocument(options)</h3>
+      <p>Створює новий документ в системі</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Опція</th>
+              <th>Тип</th>
+              <th>Обов'язковий</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>title</code></td>
+              <td>string</td>
+              <td>✓</td>
+              <td>Назва документа</td>
+            </tr>
+            <tr>
+              <td><code>category</code></td>
+              <td>string</td>
+              <td>✓</td>
+              <td>Категорія документа</td>
+            </tr>
+            <tr>
+              <td><code>description</code></td>
+              <td>string</td>
+              <td></td>
+              <td>Короткий опис</td>
+            </tr>
+            <tr>
+              <td><code>tags</code></td>
+              <td>array</td>
+              <td></td>
+              <td>Теги для класифікації</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const document = docssite.createDocument({
+  title: 'Посібник користувача',
+  category: 'Основи',
+  description: 'Розширений посібник для нових користувачів',
+  tags: ['guide', 'users', 'tutorial']
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>💾 document.save()</h3>
+      <p>Зберігає документ на сервері</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">document.content = '# Назва документа\n\nЗміст документа...'
+await document.save()
+  .then(() => console.log('Документ збережений'))
+  .catch(err => console.error('Помилка:', err))</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🌐 document.publish(options)</h3>
+      <p>Опублікує документ для всіх користувачів</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Тип</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>visibility</code></td>
+              <td>string</td>
+              <td>'public' | 'private' | 'draft'</td>
+            </tr>
+            <tr>
+              <td><code>allowComments</code></td>
+              <td>boolean</td>
+              <td>Дозволити коментарі читачів</td>
+            </tr>
+            <tr>
+              <td><code>enableVersioning</code></td>
+              <td>boolean</td>
+              <td>Включити контроль версій</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">await document.publish({
+  visibility: 'public',
+  allowComments: true,
+  enableVersioning: true
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>👥 document.shareWith(emails)</h3>
+      <p>Надає доступ до документа іншим користувачам</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">document.shareWith([
+  'team@company.com',
+  'john@company.com'
+])
+
+document.setPermissions('john@company.com', 'editor')</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🔍 docssite.search(query)</h3>
+      <p>Пошук документів за ключовими словами</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const results = await docssite.search('документація')
+
+results.forEach(doc => {
+  console.log(doc.title)
+  console.log(doc.category)
+  console.log(doc.relevance)
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>📊 docssite.getAnalytics(documentId)</h3>
+      <p>Отримує аналітику документа</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const analytics = await docssite.getAnalytics(documentId)
+
+console.log('Перегляди:', analytics.views)
+console.log('Унікальні користувачі:', analytics.uniqueUsers)
+console.log('Час читання:', analytics.avgReadTime)
+console.log('Останній перегляд:', analytics.lastViewed)</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🎯 Доступні події</h3>
+      <p>Події, які можна відловлювати для обробки подій</p>
+      
+      <div class="events-list">
+        <div class="event-item">
+          <code>document:created</code> - Документ створений
+        </div>
+        <div class="event-item">
+          <code>document:updated</code> - Документ оновлений
+        </div>
+        <div class="event-item">
+          <code>document:published</code> - Документ опублікований
+        </div>
+        <div class="event-item">
+          <code>document:deleted</code> - Документ видалений
+        </div>
+        <div class="event-item">
+          <code>comment:added</code> - Додано коментар
+        </div>
+        <div class="event-item">
+          <code>user:invited</code> - Користувач запрошений
+        </div>
+      </div>
+
+      <h4>Приклад обробки події:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">docssite.on('document:published', (data) => {
+  console.log('Документ опублікований:', data.title)
+  console.log('Час:', data.timestamp)
+})
+
+docssite.on('comment:added', (comment) => {
+  console.log('Новий коментар від:', comment.author)
+  console.log('Текст:', comment.text)
+})</code></pre>
+      </div>
+    </section>
+  </div>
+</main>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>
